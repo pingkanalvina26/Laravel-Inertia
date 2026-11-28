@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Membentuk latar dan warna dasar untuk halaman pengelolaan post. */
+.posts-app {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(255, 219, 230, 0.56), transparent 24rem),
+        #fff9f7;
+    color: #38252d;
+}
+
+/* Menata header navigasi dan pembatas bagian atas halaman. */
+.posts-topbar {
+    border-bottom: 1px solid rgba(157, 85, 111, 0.12);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 28px rgba(93, 53, 69, 0.05);
+}
+
+/* Menjaga isi header tetap terpusat dan responsif terhadap lebar layar. */
+.posts-topbar-inner {
+    width: min(100% - 2rem, 1120px);
+    min-height: 78px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.posts-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.posts-brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #c74e7d, #e89aaa);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(190, 73, 116, 0.22);
+}
+
+.posts-brand strong,
+.posts-brand small {
+    display: block;
+}
+
+.posts-brand strong {
+    font-family: Georgia, serif;
+    font-size: 1.03rem;
+}
+
+.posts-brand small {
+    margin-top: 0.1rem;
+    color: #977781;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.posts-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.posts-nav-link {
+    color: #75545f;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.posts-nav-link:hover {
+    color: #b94572;
+}
+
+.posts-nav-cta,
+.post-button-primary,
+.post-button-secondary,
+.post-button-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.posts-nav-cta,
+.post-button-primary {
+    background: linear-gradient(135deg, #bd4675, #d97594);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(189, 70, 117, 0.2);
+}
+
+.posts-nav-cta:hover,
+.post-button-primary:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #a83b66, #ca6686);
+    color: #fff;
+}
+
+.post-button-secondary {
+    background: #f5e9ed;
+    color: #76505e;
+}
+
+.post-button-secondary:hover {
+    background: #efdae2;
+    color: #684251;
+}
+
+.post-button-danger {
+    background: #fff0f0;
+    color: #b43d4c;
+}
+
+.post-button-danger:hover {
+    background: #ffe0e1;
+    color: #982d3b;
+}
+
+.posts-main {
+    width: min(100% - 2rem, 1120px);
+    margin: 0 auto;
+    padding: 3.25rem 0 5rem;
+}
+
+.posts-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.posts-eyebrow {
+    margin: 0 0 0.55rem;
+    color: #b94572;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.posts-title {
+    margin: 0;
+    color: #38252d;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.12;
+}
+
+.posts-description {
+    margin: 0.7rem 0 0;
+    color: #806873;
+    line-height: 1.65;
+}
+
+.posts-flash {
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #cde8d4;
+    border-radius: 14px;
+    background: #f0fbf2;
+    color: #28633b;
+}
+
+.posts-table-card,
+.post-form-card {
+    overflow: hidden;
+    border: 1px solid rgba(157, 85, 111, 0.12);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 45px rgba(93, 53, 69, 0.08);
+}
+
+.posts-table-wrap {
+    overflow-x: auto;
+}
+
+.posts-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.posts-table th {
+    padding: 1rem 1.25rem;
+    background: #fff5f7;
+    color: #916c79;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.posts-table td {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #f3e9ec;
+    color: #624b54;
+    vertical-align: middle;
+}
+
+.posts-table tbody tr:hover {
+    background: #fffbfc;
+}
+
+.post-title-cell {
+    min-width: 180px;
+    color: #38252d !important;
+    font-weight: 700;
+}
+
+.post-content-cell {
+    min-width: 260px;
+    max-width: 480px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    white-space: nowrap;
+}
+
+.post-actions .post-button-primary,
+.post-actions .post-button-danger {
+    min-height: 36px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+.posts-empty {
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+}
+
+.posts-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1rem;
+    border-radius: 20px;
+    background: #fff0f4;
+    color: #b94572;
+    font-size: 1.7rem;
+}
+
+.posts-empty h2 {
+    margin: 0;
+    color: #4c333d;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.5rem;
+}
+
+.posts-empty p {
+    margin: 0.55rem 0 1.25rem;
+    color: #806873;
+}
+
+.post-form-card {
+    max-width: 760px;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    margin: 0 auto;
+}
+
+.post-form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.post-form-field {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.post-form-label {
+    color: #503843;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.post-form-control {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ead8de;
+    border-radius: 12px;
+    outline: none;
+    background: #fffdfd;
+    color: #38252d;
+    font: inherit;
+    padding: 0.8rem 0.9rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.post-form-control:focus {
+    border-color: #cd6f91;
+    box-shadow: 0 0 0 4px rgba(205, 111, 145, 0.14);
+}
+
+.post-form-control::placeholder {
+    color: #b69fa7;
+}
+
+textarea.post-form-control {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.post-form-error {
+    color: #b43d4c;
+    font-size: 0.85rem;
+}
+
+.post-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+    .posts-topbar-inner {
+        min-height: 70px;
+        width: min(100% - 1.25rem, 1120px);
+        gap: 0.75rem;
+    }
+
+    .posts-brand {
+        gap: 0.5rem;
+    }
+
+    .posts-brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .posts-brand strong {
+        font-size: 0.9rem;
+    }
+
+    .posts-brand small {
+        font-size: 0.62rem;
+    }
+
+    .posts-nav {
+        gap: 0.7rem;
+    }
+
+    .posts-nav-link {
+        font-size: 0.8rem;
+    }
+
+    .posts-nav-cta {
+        min-height: 38px;
+        padding: 0.5rem 0.7rem;
+        font-size: 0.78rem;
+    }
+
+    .posts-main {
+        width: min(100% - 1.25rem, 1120px);
+        padding-top: 2.25rem;
+    }
+
+    .posts-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .posts-table th,
+    .posts-table td {
+        padding: 0.85rem;
+    }
+}

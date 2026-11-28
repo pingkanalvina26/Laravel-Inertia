@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Memuat autoloader Composer agar perintah Artisan dapat menemukan class yang diperlukan.
+require __DIR__.'/vendor/autoload.php';
+
+// Menyiapkan aplikasi Laravel sebelum menjalankan perintah CLI.
+/** @var Application $app */
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+// Menjalankan perintah CLI dari argumen terminal dan menyimpan kode hasilnya.
+$status = $app->handleCommand(new ArgvInput);
+
+// Mengembalikan kode keluar agar terminal mengetahui hasil perintah Artisan.
+exit($status);
